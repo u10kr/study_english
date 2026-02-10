@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ステージリザルト画面</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .result-screen {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #FFF8E7 0%, #FFFDE0 50%, #FFF0F0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px;
+      padding-top: calc(24px + var(--sat));
+    }
+
+    .result-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-text-light);
+      margin-bottom: 8px;
+    }
+
+    .result-title {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--color-primary);
+      margin-bottom: 24px;
+    }
+
+    /* スコア */
+    .score-area {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .score-text {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+
+    .score-number {
+      font-size: 48px;
+      color: var(--color-primary);
+    }
+
+    /* 星 */
+    .result-stars {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .result-star {
+      font-size: 48px;
+      animation: starPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+
+    .result-star:nth-child(1) { animation-delay: 0.2s; }
+    .result-star:nth-child(2) { animation-delay: 0.5s; }
+    .result-star:nth-child(3) { animation-delay: 0.8s; }
+
+    .result-star.empty {
+      opacity: 0.25;
+    }
+
+    @keyframes starPop {
+      0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* モンスター獲得 */
+    .monster-obtain {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .monster-obtain::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        from 0deg,
+        transparent,
+        rgba(255, 230, 109, 0.2),
+        transparent,
+        rgba(255, 107, 107, 0.2),
+        transparent
+      );
+      animation: shine 3s linear infinite;
+    }
+
+    @keyframes shine {
+      to { transform: rotate(360deg); }
+    }
+
+    .monster-obtain-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .monster-obtain-label {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--color-accent);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      margin-bottom: 12px;
+    }
+
+    .monster-obtain-img {
+      font-size: 80px;
+      margin-bottom: 8px;
+      animation: monsterBounce 1s ease-in-out infinite;
+    }
+
+    @keyframes monsterBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .monster-obtain-name {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .monster-obtain-phrase {
+      display: inline-block;
+      background: #F0F8FF;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #42A5F5;
+      margin-top: 8px;
+    }
+
+    .monster-obtain-phrase-ja {
+      font-size: 12px;
+      color: var(--color-text-light);
+      margin-top: 4px;
+    }
+
+    .rarity-label {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .rarity-label.normal { background: var(--color-rarity-normal); }
+    .rarity-label.rare { background: var(--color-rarity-rare); }
+    .rarity-label.super-rare { background: var(--color-rarity-super-rare); }
+
+    /* ゲットテキスト */
+    .get-text {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    .sparkles {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 24px;
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    /* ボタンエリア */
+    .result-buttons {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="iphone-frame result-screen">
+    <div class="result-label">ステージ1 Hello!</div>
+    <div class="result-title">リザルト！</div>
+
+    <!-- スコア -->
+    <div class="score-area">
+      <div class="score-text">
+        5もんちゅう<br>
+        <span class="score-number">4</span>もん せいかい！
+      </div>
+    </div>
+
+    <!-- 星 -->
+    <div class="result-stars">
+      <span class="result-star">⭐</span>
+      <span class="result-star">⭐</span>
+      <span class="result-star empty">⭐</span>
+    </div>
+
+    <!-- モンスター獲得 -->
+    <div class="monster-obtain">
+      <div class="sparkles">✨</div>
+      <div class="monster-obtain-content">
+        <div class="get-text">モンスター ゲット！</div>
+        <div class="monster-obtain-img">🐸</div>
+        <div class="rarity-label normal">ノーマル</div>
+        <div class="monster-obtain-name">グリーモ</div>
+        <div class="monster-obtain-phrase">💬 "Hello!"</div>
+        <div class="monster-obtain-phrase-ja">（こんにちは！）</div>
+      </div>
+    </div>
+
+    <!-- ボタン -->
+    <div class="result-buttons">
+      <button class="btn btn-primary" onclick="location.href='05_quiz_select.html'">もういちど</button>
+      <button class="btn btn-ghost" onclick="location.href='04_stage_select.html'">ステージに もどる</button>
+    </div>
+  </div>
+</body>
+</html>

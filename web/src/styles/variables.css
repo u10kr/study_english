@@ -1,0 +1,59 @@
+:root {
+  /* Safe Area */
+  --sat: env(safe-area-inset-top);
+  --sab: env(safe-area-inset-bottom);
+  --sal: env(safe-area-inset-left);
+  --sar: env(safe-area-inset-right);
+
+  /* メインカラー */
+  --color-primary: #FF6B6B;
+  --color-secondary: #4ECDC4;
+  --color-accent: #FFE66D;
+
+  /* ランクカラー */
+  --color-rank-bronze: #CD7F32;
+  --color-rank-silver: #C0C0C0;
+  --color-rank-gold: #FFD700;
+
+  /* レア度 */
+  --color-rarity-normal: #8BC34A;
+  --color-rarity-rare: #42A5F5;
+  --color-rarity-super-rare: #AB47BC;
+
+  /* 背景 */
+  --color-bg: #FFF8E7;
+  --color-bg-card: #FFFFFF;
+
+  /* テキスト */
+  --color-text: #333333;
+  --color-text-light: #888888;
+
+  /* フィードバック */
+  --color-correct: #4CAF50;
+  --color-incorrect: #F44336;
+
+  /* フォント */
+  --font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 32px;
+
+  /* スペーシング */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  /* 角丸 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* サイズ */
+  --button-min-height: 48px;
+}

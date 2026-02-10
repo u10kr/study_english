@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ステージ選択画面</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .stage-screen {
+      min-height: 100vh;
+      background: var(--color-bg);
+      padding-bottom: 24px;
+    }
+
+    .stage-list {
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-card {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.15s;
+      gap: 14px;
+    }
+
+    .stage-card:active {
+      transform: scale(0.97);
+    }
+
+    .stage-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .stage-card.cleared .stage-number {
+      background: var(--color-secondary);
+    }
+
+    .stage-card.locked .stage-number {
+      background: #ddd;
+    }
+
+    .stage-info {
+      flex: 1;
+    }
+
+    .stage-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stage-desc {
+      font-size: 11px;
+      color: var(--color-text-light);
+    }
+
+    .stage-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stage-monster-preview {
+      font-size: 28px;
+    }
+
+    /* ロック */
+    .stage-card.locked {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .stage-card.locked .stage-name {
+      color: var(--color-text-light);
+    }
+
+    /* ランクタブの補足テキスト */
+    .rank-tab-info {
+      text-align: center;
+      font-size: 12px;
+      color: var(--color-text-light);
+      margin-bottom: 16px;
+      padding: 0 16px;
+    }
+
+    .rank-tab-info strong {
+      color: var(--color-rank-bronze);
+    }
+  </style>
+</head>
+<body>
+  <div class="iphone-frame stage-screen">
+    <div class="header">
+      <button class="header-back" onclick="location.href='03_worldmap.html'">←</button>
+      <span class="header-title">🌳 あいさつのもり</span>
+    </div>
+
+    <!-- ランクタブ -->
+    <div class="rank-tabs">
+      <button class="rank-tab active">🥉 ランク1</button>
+      <button class="rank-tab locked">🥈 ランク2</button>
+      <button class="rank-tab locked">🥇 ランク3</button>
+    </div>
+
+    <div class="rank-tab-info">
+      <strong>ブロンズ</strong> - はじめてのぼうけん（5もん／ヒントあり）
+    </div>
+
+    <!-- ステージ一覧 -->
+    <div class="stage-list">
+      <!-- ステージ1: 星3クリア -->
+      <div class="stage-card cleared" onclick="location.href='05_quiz_select.html'">
+        <div class="stage-number">1</div>
+        <div class="stage-info">
+          <div class="stage-name">Hello!</div>
+          <div class="stage-desc">あいさつの ことばを おぼえよう</div>
+          <div class="stars mt-sm">
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+          </div>
+        </div>
+        <div class="stage-right">
+          <div class="stage-monster-preview">🐸</div>
+          <div style="font-size:10px; font-weight:700; color:var(--color-rarity-normal);">グリーモ</div>
+        </div>
+      </div>
+
+      <!-- ステージ2: 星2クリア -->
+      <div class="stage-card cleared">
+        <div class="stage-number">2</div>
+        <div class="stage-info">
+          <div class="stage-name">I am ...</div>
+          <div class="stage-desc">じぶんの なまえを いってみよう</div>
+          <div class="stars mt-sm">
+            <span class="star filled">★</span>
+            <span class="star filled">★</span>
+            <span class="star">★</span>
+          </div>
+        </div>
+        <div class="stage-right">
+          <div class="stage-monster-preview">🐰</div>
+          <div style="font-size:10px; font-weight:700; color:var(--color-rarity-normal);">ネーミィ</div>
+        </div>
+      </div>
+
+      <!-- ステージ3: 星1クリア -->
+      <div class="stage-card cleared">
+        <div class="stage-number">3</div>
+        <div class="stage-info">
+          <div class="stage-name">How are you?</div>
+          <div class="stage-desc">げんきですか？と きいてみよう</div>
+          <div class="stars mt-sm">
+            <span class="star filled">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+        </div>
+        <div class="stage-right">
+          <div class="stage-monster-preview">🐥</div>
+          <div style="font-size:10px; font-weight:700; color:var(--color-rarity-normal);">ゲンキー</div>
+        </div>
+      </div>
+
+      <!-- ステージ4: 未クリア（現在プレイ可能） -->
+      <div class="stage-card" onclick="location.href='05_quiz_select.html'">
+        <div class="stage-number">4</div>
+        <div class="stage-info">
+          <div class="stage-name">Goodbye!</div>
+          <div class="stage-desc">さよならの いいかたを おぼえよう</div>
+          <div class="stars mt-sm">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+        </div>
+        <div class="stage-right">
+          <div class="stage-monster-preview" style="opacity:0.2; filter:grayscale(1);">🐻</div>
+          <div style="font-size:10px; font-weight:700; color:#ccc;">？？？</div>
+        </div>
+      </div>
+
+      <!-- ステージ5: ロック -->
+      <div class="stage-card locked">
+        <div class="stage-number">5</div>
+        <div class="stage-info">
+          <div class="stage-name">Nice to meet you!</div>
+          <div class="stage-desc">はじめましての あいさつ</div>
+          <div class="stars mt-sm">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+        </div>
+        <div class="stage-right">
+          <div class="stage-monster-preview" style="opacity:0.15; filter:grayscale(1);">🔒</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

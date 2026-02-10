@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "./variables.css";
+
+/* ベースリセット */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+  padding-top: var(--sat);
+  padding-bottom: var(--sab);
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+  overscroll-behavior: none;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+/* スクロールバー非表示（iOS Safari） */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* 選択無効化（ゲームUI） */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}

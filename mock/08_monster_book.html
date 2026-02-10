@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>モンスター図鑑画面</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .book-screen {
+      min-height: 100vh;
+      background: var(--color-bg);
+      padding-bottom: 80px;
+    }
+
+    /* コレクション数 */
+    .collection-header {
+      padding: 12px 16px;
+      padding-top: calc(12px + var(--sat));
+      background: rgba(255, 248, 231, 0.95);
+      backdrop-filter: blur(8px);
+    }
+
+    .collection-title {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .collection-count {
+      font-size: 14px;
+      color: var(--color-text-light);
+    }
+
+    .collection-count strong {
+      color: var(--color-primary);
+      font-size: 18px;
+    }
+
+    /* フィルタータブ */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-tab {
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 2px solid #eee;
+      background: white;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-tab.active {
+      border-color: var(--color-primary);
+      background: #FFF0F0;
+      color: var(--color-primary);
+    }
+
+    .filter-tab .count {
+      font-size: 10px;
+      color: var(--color-text-light);
+      margin-left: 2px;
+    }
+
+    .filter-tab.active .count {
+      color: var(--color-primary);
+    }
+
+    /* セクション */
+    .world-section {
+      padding: 0 16px;
+      margin-bottom: 24px;
+    }
+
+    .world-section-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--color-text-light);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #eee;
+    }
+
+    /* モンスターグリッド */
+    .monster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .monster-card {
+      position: relative;
+    }
+
+    .monster-card .rarity-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+    }
+
+    .monster-card .unlock-hint {
+      font-size: 9px;
+      color: var(--color-text-light);
+      background: #f5f5f5;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+
+    /* レア度で枠色を変える */
+    .monster-card.rarity-normal {
+      border-left: 3px solid var(--color-rarity-normal);
+    }
+
+    .monster-card.rarity-rare {
+      border-left: 3px solid var(--color-rarity-rare);
+    }
+
+    .monster-card.rarity-super-rare {
+      border-left: 3px solid var(--color-rarity-super-rare);
+    }
+
+    .monster-card.silhouette {
+      border-left: 3px solid #ddd;
+    }
+
+    /* プログレスバー */
+    .book-progress {
+      padding: 0 16px;
+      margin-bottom: 16px;
+    }
+
+    .book-progress .progress-bar {
+      height: 10px;
+      border-radius: 5px;
+    }
+
+    .book-progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--color-text-light);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="iphone-frame book-screen">
+    <!-- ヘッダー -->
+    <div class="collection-header">
+      <div class="collection-title">モンスターずかん</div>
+      <div class="collection-count">
+        <strong>8</strong> / 15 たい ゲット！
+      </div>
+    </div>
+
+    <!-- プログレス -->
+    <div class="book-progress mt-sm">
+      <div class="progress-bar">
+        <div class="progress-bar-fill" style="width:53%; background: linear-gradient(90deg, var(--color-primary), var(--color-accent));"></div>
+      </div>
+      <div class="book-progress-label">
+        <span>コンプリートまで あと 7たい！</span>
+        <span>53%</span>
+      </div>
+    </div>
+
+    <!-- フィルター -->
+    <div class="filter-tabs">
+      <button class="filter-tab active">ぜんぶ <span class="count">8/15</span></button>
+      <button class="filter-tab">ノーマル <span class="count">5/5</span></button>
+      <button class="filter-tab">レア <span class="count">3/5</span></button>
+      <button class="filter-tab">スーパーレア <span class="count">0/5</span></button>
+    </div>
+
+    <!-- あいさつのもり セクション -->
+    <div class="world-section">
+      <div class="world-section-title">🌳 あいさつのもり</div>
+
+      <div class="monster-grid">
+        <!-- ノーマル: 取得済み -->
+        <div class="monster-card rarity-normal">
+          <div class="rarity-dot" style="background:var(--color-rarity-normal);"></div>
+          <div class="monster-img">🐸</div>
+          <div class="monster-name">グリーモ</div>
+        </div>
+
+        <div class="monster-card rarity-normal">
+          <div class="rarity-dot" style="background:var(--color-rarity-normal);"></div>
+          <div class="monster-img">🐰</div>
+          <div class="monster-name">ネーミィ</div>
+        </div>
+
+        <div class="monster-card rarity-normal">
+          <div class="rarity-dot" style="background:var(--color-rarity-normal);"></div>
+          <div class="monster-img">🐥</div>
+          <div class="monster-name">ゲンキー</div>
+        </div>
+
+        <div class="monster-card rarity-normal">
+          <div class="rarity-dot" style="background:var(--color-rarity-normal);"></div>
+          <div class="monster-img">🐻</div>
+          <div class="monster-name">バイバイン</div>
+        </div>
+
+        <div class="monster-card rarity-normal">
+          <div class="rarity-dot" style="background:var(--color-rarity-normal);"></div>
+          <div class="monster-img">🦁</div>
+          <div class="monster-name">ミートン</div>
+        </div>
+
+        <!-- レア: 取得済み3体 -->
+        <div class="monster-card rarity-rare">
+          <div class="rarity-dot" style="background:var(--color-rarity-rare);"></div>
+          <div class="monster-img">👑</div>
+          <div class="monster-name">ハローキング</div>
+        </div>
+
+        <div class="monster-card rarity-rare">
+          <div class="rarity-dot" style="background:var(--color-rarity-rare);"></div>
+          <div class="monster-img">📛</div>
+          <div class="monster-name">マイネーム</div>
+        </div>
+
+        <div class="monster-card rarity-rare">
+          <div class="rarity-dot" style="background:var(--color-rarity-rare);"></div>
+          <div class="monster-img">🐉</div>
+          <div class="monster-name">ファインドラゴン</div>
+        </div>
+
+        <!-- レア: 未取得 -->
+        <div class="monster-card silhouette">
+          <div class="monster-img">🔮</div>
+          <div class="monster-name">？？？</div>
+          <div class="unlock-hint">ランク2 ステージ4</div>
+        </div>
+
+        <div class="monster-card silhouette">
+          <div class="monster-img">🔮</div>
+          <div class="monster-name">？？？</div>
+          <div class="unlock-hint">ランク2 ステージ5</div>
+        </div>
+
+        <!-- スーパーレア: 全未取得 -->
+        <div class="monster-card silhouette">
+          <div class="monster-img">🔮</div>
+          <div class="monster-name">？？？</div>
+          <div class="unlock-hint">ランク3で とうじょう！</div>
+        </div>
+
+        <div class="monster-card silhouette">
+          <div class="monster-img">🔮</div>
+          <div class="monster-name">？？？</div>
+          <div class="unlock-hint">ランク3で とうじょう！</div>
+        </div>
+
+        <div class="monster-card silhouette">
+          <div class="monster-img">🔮</div>
+          <div class="monster-name">？？？</div>
+          <div class="unlock-hint">ランク3で とうじょう！</div>
+        </div>
+
+        <div class="monster-card silhouette">
+          <div class="monster-img">🔮</div>
+          <div class="monster-name">？？？</div>
+          <div class="unlock-hint">ランク3で とうじょう！</div>
+        </div>
+
+        <div class="monster-card silhouette">
+          <div class="monster-img">🔮</div>
+          <div class="monster-name">？？？</div>
+          <div class="unlock-hint">ランク3で とうじょう！</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ナビバー -->
+    <nav class="navbar">
+      <a href="03_worldmap.html" class="navbar-item">
+        <span class="icon">🗺️</span>
+        ぼうけん
+      </a>
+      <a href="#" class="navbar-item active">
+        <span class="icon">📖</span>
+        ずかん
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

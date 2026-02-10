@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <circle cx="256" cy="256" r="250" fill="#FF6B6B" stroke="#E05555" stroke-width="6"/>
+  <circle cx="256" cy="256" r="210" fill="#FFF8E7"/>
+  <text x="256" y="210" text-anchor="middle" font-size="140" dominant-baseline="central">🐸</text>
+  <text x="256" y="360" text-anchor="middle" font-size="72" font-weight="bold" fill="#FF6B6B" font-family="sans-serif">えいモン</text>
+</svg>

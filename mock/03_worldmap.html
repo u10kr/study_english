@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ワールドマップ画面</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .worldmap-screen {
+      min-height: 100vh;
+      background: var(--color-bg);
+      padding-bottom: 80px;
+    }
+
+    /* ユーザーヘッダー */
+    .user-header {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      padding-top: calc(12px + var(--sat));
+      background: rgba(255, 248, 231, 0.95);
+      backdrop-filter: blur(8px);
+    }
+
+    .user-avatar {
+      font-size: 32px;
+      margin-right: 10px;
+    }
+
+    .user-info {
+      flex: 1;
+    }
+
+    .user-name {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .user-subtitle {
+      font-size: 11px;
+      color: var(--color-text-light);
+    }
+
+    .monster-count {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .monster-count .icon { font-size: 18px; }
+
+    /* ワールドカード */
+    .world-list {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .world-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .world-card:active {
+      transform: scale(0.98);
+    }
+
+    .world-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .world-icon {
+      font-size: 40px;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFF0F0;
+      border-radius: 16px;
+    }
+
+    .world-card:nth-child(2) .world-icon { background: #F0F0FF; }
+    .world-card:nth-child(3) .world-icon { background: #FFF0FF; }
+    .world-card:nth-child(4) .world-icon { background: #F0FFF0; }
+    .world-card:nth-child(5) .world-icon { background: #FFFFF0; }
+
+    .world-name {
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .world-name-en {
+      font-size: 11px;
+      color: var(--color-text-light);
+    }
+
+    .world-card-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .world-card-footer .progress-bar {
+      flex: 1;
+    }
+
+    .world-card-footer .progress-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-text-light);
+      white-space: nowrap;
+    }
+
+    /* ロック */
+    .world-card.locked {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .world-card.locked::after {
+      content: '🔒 まだ いけないよ';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* 装飾 */
+    .world-card.cleared {
+      border: 2px solid var(--color-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="iphone-frame worldmap-screen">
+    <!-- ユーザーヘッダー -->
+    <div class="user-header">
+      <div class="user-avatar">🐱</div>
+      <div class="user-info">
+        <div class="user-name">ゆうきちゃん</div>
+        <div class="user-subtitle">ぼうけんちゅう！</div>
+      </div>
+      <div class="monster-count">
+        <span class="icon">👾</span>
+        <span>8/15</span>
+      </div>
+    </div>
+
+    <!-- ワールド一覧 -->
+    <div class="world-list">
+      <!-- ワールド1: プレイ中 -->
+      <div class="world-card" onclick="location.href='04_stage_select.html'">
+        <div class="world-card-header">
+          <div class="world-icon">🌳</div>
+          <div>
+            <div class="world-name">あいさつのもり</div>
+            <div class="world-name-en">Greeting Forest</div>
+          </div>
+          <div style="margin-left:auto;">
+            <span class="rank-badge bronze">🥉 ブロンズ</span>
+          </div>
+        </div>
+        <div class="world-card-footer">
+          <div class="progress-bar" style="flex:1;">
+            <div class="progress-bar-fill" style="width:80%; background: var(--color-primary);"></div>
+          </div>
+          <div class="progress-label">4/5</div>
+        </div>
+      </div>
+
+      <!-- ワールド2: ロック -->
+      <div class="world-card locked">
+        <div class="world-card-header">
+          <div class="world-icon">🏘️</div>
+          <div>
+            <div class="world-name">なまえのまち</div>
+            <div class="world-name-en">Name Town</div>
+          </div>
+        </div>
+        <div class="world-card-footer">
+          <div class="progress-bar" style="flex:1;">
+            <div class="progress-bar-fill" style="width:0%;"></div>
+          </div>
+          <div class="progress-label">0/5</div>
+        </div>
+      </div>
+
+      <!-- ワールド3: ロック -->
+      <div class="world-card locked">
+        <div class="world-card-header">
+          <div class="world-icon">🎡</div>
+          <div>
+            <div class="world-name">すきなものランド</div>
+            <div class="world-name-en">Favorite Land</div>
+          </div>
+        </div>
+        <div class="world-card-footer">
+          <div class="progress-bar" style="flex:1;">
+            <div class="progress-bar-fill" style="width:0%;"></div>
+          </div>
+          <div class="progress-label">0/6</div>
+        </div>
+      </div>
+
+      <!-- ワールド4: ロック -->
+      <div class="world-card locked">
+        <div class="world-card-header">
+          <div class="world-icon">⛰️</div>
+          <div>
+            <div class="world-name">かぞえるやま</div>
+            <div class="world-name-en">Counting Mountain</div>
+          </div>
+        </div>
+        <div class="world-card-footer">
+          <div class="progress-bar" style="flex:1;">
+            <div class="progress-bar-fill" style="width:0%;"></div>
+          </div>
+          <div class="progress-label">0/6</div>
+        </div>
+      </div>
+
+      <!-- ワールド5: ロック -->
+      <div class="world-card locked">
+        <div class="world-card-header">
+          <div class="world-icon">🏝️</div>
+          <div>
+            <div class="world-name">できるかな島</div>
+            <div class="world-name-en">Can-do Island</div>
+          </div>
+        </div>
+        <div class="world-card-footer">
+          <div class="progress-bar" style="flex:1;">
+            <div class="progress-bar-fill" style="width:0%;"></div>
+          </div>
+          <div class="progress-label">0/6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ナビバー -->
+    <nav class="navbar">
+      <a href="#" class="navbar-item active">
+        <span class="icon">🗺️</span>
+        ぼうけん
+      </a>
+      <a href="08_monster_book.html" class="navbar-item">
+        <span class="icon">📖</span>
+        ずかん
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>クイズ画面 - えらんでポン！</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .quiz-screen {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #FFF8E7 0%, #FFF0F0 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* クイズヘッダー */
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      padding-top: calc(12px + var(--sat));
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ddd;
+    }
+
+    .dot.correct { background: var(--color-correct); }
+    .dot.incorrect { background: var(--color-incorrect); }
+    .dot.current {
+      background: var(--color-primary);
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .quiz-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-primary);
+      background: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* クイズ本体 */
+    .quiz-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    .quiz-type-label {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-secondary);
+      margin-bottom: 24px;
+    }
+
+    .question-text {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .hint-text {
+      text-align: center;
+      font-size: 14px;
+      color: var(--color-text-light);
+      background: #FFF9E0;
+      padding: 10px 16px;
+      border-radius: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hint-text::before {
+      content: '💡 ';
+    }
+
+    /* 選択肢 */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      padding: 18px 24px;
+      background: white;
+      border: 3px solid #eee;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .option-btn:active {
+      transform: scale(0.97);
+      border-color: var(--color-primary);
+      background: #FFF0F0;
+    }
+
+    .option-btn.correct {
+      border-color: var(--color-correct);
+      background: #E8F5E9;
+      color: var(--color-correct);
+    }
+
+    .option-btn.incorrect {
+      border-color: var(--color-incorrect);
+      background: #FFEBEE;
+      color: var(--color-incorrect);
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    /* 正解フィードバック */
+    .feedback-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .feedback-overlay.show {
+      display: flex;
+    }
+
+    .feedback-card {
+      background: white;
+      border-radius: 24px;
+      padding: 32px 48px;
+      text-align: center;
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .feedback-icon {
+      font-size: 64px;
+      margin-bottom: 8px;
+    }
+
+    .feedback-text {
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    .feedback-text.correct { color: var(--color-correct); }
+    .feedback-text.incorrect { color: var(--color-incorrect); }
+
+    .feedback-answer {
+      font-size: 16px;
+      color: var(--color-text-light);
+      margin-top: 8px;
+    }
+
+    .feedback-btn {
+      margin-top: 20px;
+      padding: 12px 40px;
+      min-height: auto;
+      width: auto;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="iphone-frame quiz-screen">
+    <!-- ヘッダー -->
+    <div class="quiz-header">
+      <div class="progress-dots">
+        <div class="dot correct"></div>
+        <div class="dot correct"></div>
+        <div class="dot current"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+      <span class="quiz-label">3 / 5</span>
+    </div>
+
+    <!-- クイズ本体 -->
+    <div class="quiz-body">
+      <div class="quiz-type-label">えらんでポン！</div>
+
+      <div class="question-text">
+        あいさつの えいごは<br>どれかな？
+      </div>
+
+      <div class="hint-text">
+        「こんにちは」は えいごで...
+      </div>
+
+      <div class="options">
+        <button class="option-btn" onclick="showCorrect(this)">Hello</button>
+        <button class="option-btn" onclick="showIncorrect(this)">Dog</button>
+        <button class="option-btn" onclick="showIncorrect(this)">Red</button>
+        <button class="option-btn" onclick="showIncorrect(this)">Five</button>
+      </div>
+    </div>
+
+    <!-- 正解フィードバック -->
+    <div class="feedback-overlay" id="correctFeedback">
+      <div class="feedback-card">
+        <div class="feedback-icon">🎉</div>
+        <div class="feedback-text correct">まる！</div>
+        <button class="btn btn-primary feedback-btn" onclick="location.href='06_quiz_sort.html'">つぎへ</button>
+      </div>
+    </div>
+
+    <!-- 不正解フィードバック -->
+    <div class="feedback-overlay" id="incorrectFeedback">
+      <div class="feedback-card">
+        <div class="feedback-icon">😢</div>
+        <div class="feedback-text incorrect">おしい！</div>
+        <div class="feedback-answer">こたえは 「Hello」 だったよ！</div>
+        <button class="btn btn-primary feedback-btn" onclick="location.href='06_quiz_sort.html'">つぎへ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showCorrect(el) {
+      el.classList.add('correct');
+      setTimeout(() => {
+        document.getElementById('correctFeedback').classList.add('show');
+      }, 300);
+    }
+
+    function showIncorrect(el) {
+      el.classList.add('incorrect');
+      document.querySelectorAll('.option-btn')[0].classList.add('correct');
+      setTimeout(() => {
+        document.getElementById('incorrectFeedback').classList.add('show');
+      }, 500);
+    }
+  </script>
+</body>
+</html>
